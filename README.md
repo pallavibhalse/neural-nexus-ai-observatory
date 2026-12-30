@@ -1,69 +1,74 @@
-# Neural Nexus — From Scratch
+# Neural Nexus AI Observatory
 
-A futuristic, interactive neural-network laboratory. The model is implemented with NumPy (no ML framework for the learning engine), served through FastAPI, and visualized in a React + TypeScript frontend.
+An interactive neural-network learning lab. Train a small NumPy multilayer perceptron on synthetic datasets, then explore its learning history, network weights, predictions, and decision boundary in a React and TypeScript dashboard.
 
-## Features
-- NumPy multilayer perceptron with manual forward propagation, backpropagation, and gradient descent
-- Synthetic `XOR`, `Circles`, and `Moons` datasets
-- Dark neon dashboard with network visualization, training metrics, loss chart, and decision boundary
-- Adjustable learning rate, hidden-layer width, and training epochs
-- API health endpoint and unit tests
+## What it includes
+
+- A NumPy implementation with manual forward propagation, backpropagation, and gradient descent
+- Reproducible XOR, circles, and moons datasets
+- A FastAPI service for training, current state, and health
+- A Vite frontend at the repository root with network and training visualizations
+- Controls for dataset, learning rate, hidden-layer width, and epochs
+
+Training runs synchronously when you press **Train model**, so the browser waits for the selected run to finish. This is an educational demo and is not a production model-serving system. The data is synthetic.
 
 ## Requirements
-- Python 3.10+
-- Node.js 18+
 
-## Run on Windows PowerShell
+- Python 3.10 or newer
+- Node.js 18 or newer
 
-### 1. Backend
-From the project root:
+## Run locally on Windows
 
-```powershell
+Open PowerShell in the repository root.
+
+### Start the API
+
+```text
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 uvicorn backend.main:app --reload
 ```
 
-Backend API: http://127.0.0.1:8000  
-API docs: http://127.0.0.1:8000/docs
+The API is available at http://127.0.0.1:8000. Interactive API docs are at http://127.0.0.1:8000/docs.
 
-### 2. Frontend
-Open a second terminal in the project root:
+### Start the dashboard
 
-```powershell
-cd frontend
-npm install
+Open a second PowerShell window in the repository root. The frontend files and package.json are at the root, so run:
+
+```text
+npm ci
 npm run dev
 ```
 
-Open the URL Vite prints, usually http://localhost:5173.
+Open the Vite URL, usually http://localhost:5173.
 
-## Project structure
+## API routes
+
+- ```GET /api/health``` reports service status.
+- ```GET /api/state``` returns the latest training state, or ```{ "trained": false }``` before the first run.
+- ```POST /api/train``` trains with a dataset, epoch count, hidden width, learning rate, and seed.
+
+## Project layout
 
 ```text
-neural_nexus/
+.
 ├── backend/
+│   ├── __init__.py
 │   └── main.py
 ├── src/
-│   ├── __init__.py
-│   ├── neural_network.py
-│   └── datasets.py
-├── frontend/
-│   ├── index.html
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── vite.config.ts
-│   └── src/
-│       ├── App.tsx
-│       ├── main.tsx
-│       └── styles.css
-├── tests/
-│   └── test_neural_network.py
+│   ├── datasets.py
+│   ├── learning_rate_experiment.py
+│   └── neural_network.py
+├── App.tsx
+├── Introduction.tsx
+├── main.tsx
+├── styles.css
+├── index.html
+├── package.json
+├── package-lock.json
 ├── requirements.txt
-└── README.md
+└── vite.config.ts
 ```
 
-## Notes
-- The first version trains synchronously when you press **Train model**. The UI displays the resulting training history after the API returns.
-- This is an educational binary-classification lab, not a production model-serving system.
+The repository currently has no ```tests/``` directory or committed automated test suite. The README previously described tests that were not present in the repository.
