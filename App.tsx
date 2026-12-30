@@ -32,7 +32,10 @@ import {
 } from "recharts";
 import Introduction from "./Introduction";
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const configuredApi = import.meta.env.VITE_API_URL;
+const API = configuredApi
+  ? (configuredApi.startsWith("http") ? configuredApi : `https://${configuredApi}`)
+  : "http://127.0.0.1:8000";
 
 type HistoryPoint = {
   epoch: number;
